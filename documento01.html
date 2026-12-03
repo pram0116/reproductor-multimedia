@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SysAudio Studio | Hybrid Media Engine</title>
+    <link rel="stylesheet" href="css/reproductor.css">
+</head>
+<body>
+    <div class="ambient-bg" id="ambientBg"></div>
+
+    <main class="studio-container">
+        <!-- Banner superior fijo en pantalla con los nombres -->
+        <div class="credits-banner">
+            <span class="credits-label">AUTORES //</span>
+            <strong class="credits-names"></strong>
+        </div>
+
+        <!-- Panel Izquierdo: Escenario Multimedia -->
+        <section class="player-stage">
+            <header class="stage-header">
+                <span class="badge" id="mediaTypeBadge">AUDIO ENGINE</span>
+                <span class="sys-clock" id="sysStatus">READY // 44.1kHz</span>
+            </header>
+
+            <div class="visual-viewport">
+                <!-- Modo Audio: Vinilo + Canvas -->
+                <div class="audio-view" id="audioView">
+                    <div class="vinyl-disc" id="vinylDisc">
+                        <img src="images/linkin-park.jpg" alt="Cover" id="coverArt">
+                        <div class="vinyl-center"></div>
+                    </div>
+                    <button class="btn-alt-cover hidden" id="btnAltCover" title="Cambiar foto de portada">🖼 Cambiar foto</button>
+                    <canvas id="visualizer" width="400" height="100"></canvas>
+                </div>
+
+                <!-- Modo Video: Reproductor MP4 integrado -->
+                <div class="video-view hidden" id="videoView">
+                    <video id="videoElement" playsinline></video>
+                </div>
+            </div>
+
+            <div class="track-meta">
+                <h1 id="trackTitle">Selecciona una pista</h1>
+                <p id="trackArtist">Sistema Multimedia Local</p>
+                <span class="genre-pill" id="trackGenre">GÉNERO</span>
+            </div>
+
+            <!-- Barra de Progreso -->
+            <div class="progress-wrapper">
+                <span id="currentTime">0:00</span>
+                <input type="range" id="progressBar" value="0" min="0" max="100" step="0.1">
+                <span id="durationTime">0:00</span>
+            </div>
+
+            <!-- Controles Principales -->
+            <div class="controls-bar">
+                <button class="btn-ctrl" id="btnShuffle" title="Aleatorio">🔀</button>
+                <button class="btn-ctrl" id="btnPrev" title="Anterior">⏮</button>
+                <button class="btn-play" id="btnPlay" title="Reproducir/Pausar">▶</button>
+                <button class="btn-ctrl" id="btnNext" title="Siguiente">⏭</button>
+                <button class="btn-ctrl" id="btnRepeat" title="Repetir">🔁</button>
+            </div>
+
+            <!-- Control de Volumen y Velocidad -->
+            <div class="extra-controls">
+                <div class="volume-box">
+                    <span>🔊</span>
+                    <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="0.8">
+                </div>
+                <button class="btn-speed" id="btnSpeed">1.0x</button>
+            </div>
+
+            <footer class="stage-footer">
+                <span></span>
+            </footer>
+        </section>
+
+        <!-- Panel Derecho: Lista de Reproducción Dinámica -->
+        <aside class="playlist-panel">
+            <div class="playlist-header">
+                <h2>Cola de Reproducción</h2>
+                <span class="track-counter" id="trackCounter">7 pistas</span>
+            </div>
+            <div class="filter-tabs">
+                <button class="tab active" data-filter="all">Todos</button>
+                <button class="tab" data-filter="audio">MP3</button>
+                <button class="tab" data-filter="video">MP4</button>
+            </div>
+            <ul class="track-list" id="trackList"></ul>
+        </aside>
+    </main>
+
+    <!-- Elemento Audio Nativo Oculto -->
+    <audio id="audioElement"></audio>
+
+    <script src="js/reproductor.js"></script>
+</body>
+</html>
